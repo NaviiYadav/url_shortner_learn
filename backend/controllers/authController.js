@@ -47,5 +47,5 @@ export const login = async (req, res) => {
     { expiresIn: "7d" }
   );
 
-  res.json({ token, role: user.role });
+  res.json({ token, role: user.role }); // why are we sending the user role again if we are already sending the user role along with the jwt payload ??? 
 };

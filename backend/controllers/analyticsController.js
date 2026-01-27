@@ -5,6 +5,7 @@ import Click from "../models/Click.js";
 export const myAnalytics = async (req, res) => {
   const urls = await Url.find({ userId: req.user.id });
   const totalClicks = urls.reduce((sum, u) => sum + u.clickCount, 0);
+  // should show all the Clicks in the analytics ???
 
   res.json({
     totalUrls: urls.length,

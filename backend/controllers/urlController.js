@@ -37,7 +37,7 @@ export const getUrlById = async (req, res) => {
 
 // UPDATE URL
  
-export const updateUrl = async (req, res) => {
+export const updateUrl = async (req, res) => {   // naming convention should be updateUrlById
   const { longUrl } = req.body;
   const url = await Url.findById(req.params.id);
 
@@ -70,7 +70,7 @@ export const deleteUrl = async (req, res) => {
     return res.status(403).json({ message: "Access denied" });
   }
 
-  await Click.deleteMany({ urlId: url._id });
+  await Click.deleteMany({ urlId: url._id });  // what is this ???
   await url.deleteOne();
 
   res.json({ message: "URL deleted successfully" });
